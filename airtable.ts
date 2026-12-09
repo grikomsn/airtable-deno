@@ -12,8 +12,7 @@ import {
 } from "./types.ts";
 
 import { AirtableError } from "./error.ts";
-import { hasAnyKey } from "./utils.ts";
-import { stringify } from "./deps.ts";
+import { stringifyQuery } from "./utils.ts";
 
 /**
  * Unofficial Airtable API client for Deno
@@ -466,8 +465,8 @@ export class Airtable {
       encodeURIComponent(tableName),
       ...segments,
     ];
-    const queryString = hasAnyKey(query) ? "?" + stringify(query) : "";
-    return urlSegments.join("/").concat(queryString);
+    const queryString = stringifyQuery(query);
+    return urlSegments.join("/").concat(queryString ? "?" + queryString : "");
   }
 
   private async request<T>({
