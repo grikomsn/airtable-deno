@@ -287,6 +287,24 @@ Deno.test("errors - throws when an option is missing", () => {
   }
 });
 
+Deno.test("errors - throws when a record ID is invalid", () => {
+  for (const id of ["", "..", "recX/recY", "recX?a=b", "recX#a", "rec X", "%2e"]) {
+    for (const send of [
+      () => airtable.find(id),
+      () => airtable.update(id, { Name: "Foo" }),
+      () => airtable.replace(id, { Name: "Foo" }),
+      () => airtable.delete(id),
+    ]) {
+      assertThrows(send, AirtableError, "Record IDs can only contain");
+    }
+  }
+});
+
+Deno.test("errors - throws when a record ID is missing", () => {
+  const id = undefined as unknown as string;
+  assertThrows(() => airtable.delete(id), AirtableError, "Record IDs can only");
+});
+
 /**
  * Creates a client from fake environment variables, so that the tests don't
  * need permission to read the real ones.
