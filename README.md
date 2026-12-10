@@ -24,7 +24,7 @@
 
 ## Imports
 
-- <https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.3/mod.ts>
+- <https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.4/mod.ts>
 
 deno.land/x no longer accepts new versions, so v1.1.3 and later are only available from GitHub.
 
@@ -49,7 +49,7 @@ deno.land/x no longer accepts new versions, so v1.1.3 and later are only availab
 **Instantiate Airtable client**
 
 ```ts
-import { Airtable } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.3/mod.ts";
+import { Airtable } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.4/mod.ts";
 
 const airtable = new Airtable({
   apiKey: "keyXXXXXXXXXXXXXX",
@@ -72,7 +72,7 @@ const createOne = await airtable.create({
   Age: 25,
 });
 
-import { Field } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.3/mod.ts";
+import { Field } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.4/mod.ts";
 
 type Fields = {
   Name: string;
