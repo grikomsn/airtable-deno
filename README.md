@@ -17,7 +17,6 @@
 - [Advanced examples](#advanced-examples)
 - [Further reading](#further-reading)
 - [Alternatives](#alternatives)
-- [Used by](#used-by)
 - [License](#license)
 
 ---
@@ -135,10 +134,6 @@ All options, parameters, errors, and responses are the same as on the [Airtable 
 
 - [airtable.js](https://github.com/Airtable/airtable.js): Airtable's official library, made for Node.js and browsers.
 - [airspool](https://jsr.io/@munimh/airspool): a library for Deno and Node.js that keeps within Airtable's rate limits and retries failed requests.
-
-## Used by
-
-- Shrtn Deno: <https://github.com/grikomsn/shrtn-deno>
 
 ## License
 
