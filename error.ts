@@ -5,7 +5,7 @@ export interface AirtableErrorProps {
 }
 
 export class AirtableError<T extends any> extends Error {
-  message: string;
+  override message: string;
   stackObject?: T;
   status?: number;
 
@@ -20,7 +20,7 @@ export class AirtableError<T extends any> extends Error {
     this.stack = JSON.stringify(stackObject);
   }
 
-  toString() {
+  override toString() {
     return JSON.stringify({ ...this });
   }
 }
