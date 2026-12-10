@@ -1,0 +1,9 @@
+{
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "lock": false,
+  "publish": {
+    "include": ["*.ts", "README.md", "LICENSE"],
+    "exclude": ["*.test.ts", "deps.ts", "examples.ts"]
+  }
+}

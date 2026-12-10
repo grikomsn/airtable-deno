@@ -20,7 +20,7 @@ export class AirtableError<T extends any> extends Error {
     this.stack = JSON.stringify(stackObject);
   }
 
-  override toString() {
+  override toString(): string {
     return JSON.stringify({ ...this });
   }
 }
