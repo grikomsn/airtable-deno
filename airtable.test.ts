@@ -1,5 +1,6 @@
 import { Airtable } from "./airtable.ts";
 import { AirtableError } from "./error.ts";
+import { AirtableOptions } from "./types.ts";
 import { assertEquals, assertRejects, assertThrows } from "./deps.ts";
 
 const airtable = new Airtable({
@@ -239,6 +240,16 @@ Deno.test("delete - deletes a single record", async () => {
   assertEquals(request.url, `${tableUrl}/recX`);
 });
 
+Deno.test("delete - deletes multiple records", async () => {
+  const request = await captureRequest(() => airtable.delete(["recX", "recY"]));
+  assertEquals(request.method, "DELETE");
+  assertEquals(
+    decodeURIComponent(request.url),
+    `${tableUrl}?records[]=recX&records[]=recY`
+  );
+  assertEquals(request.body, "");
+});
+
 Deno.test("base and table - return a new client", async () => {
   const other = airtable.base("appY").table("Robots & co");
   const request = await captureRequest(() => other.select());
@@ -274,4 +285,52 @@ Deno.test("errors - throws when an option is missing", () => {
     const client = new Airtable({ ...options, [name]: undefined });
     assertThrows(() => client.getRequestUrl(), AirtableError, message);
   }
+});
+
+/**
+ * Creates a client from fake environment variables, so that the tests don't
+ * need permission to read the real ones.
+ */
+function clientFromEnv(
+  variables: Record<string, string>,
+  options: AirtableOptions = {}
+) {
+  const realGet = Deno.env.get;
+  Deno.env.get = (name) => variables[name];
+  try {
+    return new Airtable({ useEnv: true, ...options });
+  } finally {
+    Deno.env.get = realGet;
+  }
+}
+
+const variables = {
+  AIRTABLE_API_KEY: "keyXXXXXXXXXXXXXX",
+  AIRTABLE_BASE_ID: "appXXXXXXXXXXXXXX",
+  AIRTABLE_TABLE_NAME: "Humans",
+};
+
+Deno.test("useEnv - uses the default endpoint when none is set", () => {
+  assertEquals(clientFromEnv(variables).getRequestUrl(), tableUrl);
+  assertEquals(
+    clientFromEnv({ ...variables, AIRTABLE_ENDPOINT_URL: "" }).getRequestUrl(),
+    tableUrl
+  );
+});
+
+Deno.test("useEnv - uses the endpoint that is set", () => {
+  assertEquals(
+    clientFromEnv({
+      ...variables,
+      AIRTABLE_ENDPOINT_URL: "https://example.com/v0",
+    }).getRequestUrl(),
+    "https://example.com/v0/appXXXXXXXXXXXXXX/Humans"
+  );
+});
+
+Deno.test("useEnv - options take priority over environment variables", () => {
+  assertEquals(
+    clientFromEnv(variables, { tableName: "Robots" }).getRequestUrl(),
+    "https://api.airtable.com/v0/appXXXXXXXXXXXXXX/Robots"
+  );
 });
