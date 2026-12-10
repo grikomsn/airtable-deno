@@ -47,10 +47,10 @@ export class Airtable {
       ...d,
       ...(options.useEnv
         ? {
-            apiKey: Deno.env.get("AIRTABLE_API_KEY"),
-            endpointUrl: Deno.env.get("AIRTABLE_ENDPOINT_URL"),
-            baseId: Deno.env.get("AIRTABLE_BASE_ID"),
-            tableName: Deno.env.get("AIRTABLE_TABLE_NAME"),
+            apiKey: Deno.env.get("AIRTABLE_API_KEY") || d.apiKey,
+            endpointUrl: Deno.env.get("AIRTABLE_ENDPOINT_URL") || d.endpointUrl,
+            baseId: Deno.env.get("AIRTABLE_BASE_ID") || d.baseId,
+            tableName: Deno.env.get("AIRTABLE_TABLE_NAME") || d.tableName,
           }
         : {}),
       ...options,
@@ -412,14 +412,10 @@ export class Airtable {
 
   delete(ids: string | string[]): Promise<DeletedRecord | DeletedRecords> {
     return this.request<DeletedRecord | DeletedRecords>({
-      url: this.getRequestUrl({}, Array.isArray(ids) ? "" : ids),
+      url: Array.isArray(ids)
+        ? this.getRequestUrl({ records: ids })
+        : this.getRequestUrl({}, ids),
       method: "DELETE",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      ...(Array.isArray(ids)
-        ? { body: ids.map((id) => `records[]=${id}`).join("&") }
-        : {}),
     });
   }
 
