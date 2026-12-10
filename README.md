@@ -2,7 +2,7 @@
 
 <div align='center'>
 
-![airtable-deno](https://raw.githubusercontent.com/grikomsn/airtable-deno/master/header.png)
+![airtable-deno](https://raw.githubusercontent.com/grikomsn/airtable-deno/main/header.png)
 
 ![release](https://badgen.net/github/release/grikomsn/airtable-deno/)
 
@@ -16,6 +16,7 @@
 - [Basic examples](#basic-examples)
 - [Advanced examples](#advanced-examples)
 - [Further reading](#further-reading)
+- [Alternatives](#alternatives)
 - [Used by](#used-by)
 - [License](#license)
 
@@ -129,6 +130,11 @@ For advanced examples, view the [`examples.ts`](./examples.ts) file.
 ## Further reading
 
 All options, parameters, errors, and responses are the same as on the [Airtable API documentation](https://airtable.com/api).
+
+## Alternatives
+
+- [airtable.js](https://github.com/Airtable/airtable.js): Airtable's official library, made for Node.js and browsers.
+- [airspool](https://jsr.io/@munimh/airspool): a library for Deno and Node.js that keeps within Airtable's rate limits and retries failed requests.
 
 ## Used by
 
