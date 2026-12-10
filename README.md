@@ -17,20 +17,17 @@
 - [Advanced examples](#advanced-examples)
 - [Further reading](#further-reading)
 - [Used by](#used-by)
-- [Dependencies](#dependencies)
 - [License](#license)
 
 ---
 
 ## Imports
 
-- <https://deno.land/x/airtable@v1.1.1/mod.ts>
-- <https://denoland.id/x/airtable@v1.1.1/mod.ts>
-- <https://denopkg.com/grikomsn/airtable-deno@v1.1.1/mod.ts>
+- <https://deno.land/x/airtable@v1.1.3/mod.ts>
 
 ## Comparison with [Node.js version](https://github.com/Airtable/airtable.js)
 
-- Using built-in Deno `fetch` and [only one dependency](#dependencies)
+- Using built-in Deno `fetch` with no dependencies
 - First-class support for generic field types with extra field types (`Collaborators`, `MultipleSelect<T>`, etc.)
 - Single object instance (`new Airtable()` instead of `new Airtable().base()().select()...`)
 
@@ -134,10 +131,6 @@ All options, parameters, errors, and responses are the same as on the [Airtable 
 ## Used by
 
 - Shrtn Deno: <https://github.com/grikomsn/shrtn-deno>
-
-## Dependencies
-
-- `querystring`: <https://deno.land/std/node/querystring.ts>
 
 ## License
 

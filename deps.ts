@@ -1,1 +1,5 @@
-export { assertEquals } from "https://deno.land/std/testing/asserts.ts";
+export {
+  assertEquals,
+  assertRejects,
+  assertThrows,
+} from "https://deno.land/std@0.224.0/assert/mod.ts";
