@@ -35,3 +35,11 @@ export function stringifyQuery(query: Record<string, any>): string {
 
   return params.join("&");
 }
+
+/**
+ * Whether a value could be a record ID. Airtable's IDs only contain letters
+ * and numbers, so they're safe to use in a URL.
+ */
+export function isRecordId(id: unknown): id is string {
+  return typeof id === "string" && /^[A-Za-z0-9]+$/.test(id);
+}

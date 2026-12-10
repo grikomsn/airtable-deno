@@ -12,7 +12,7 @@ import {
 } from "./types.ts";
 
 import { AirtableError } from "./error.ts";
-import { stringifyQuery } from "./utils.ts";
+import { isRecordId, stringifyQuery } from "./utils.ts";
 
 /**
  * Unofficial Airtable API client for Deno
@@ -452,6 +452,12 @@ export class Airtable {
     if (!tableName) {
       throw new AirtableError({
         message: "Table Name is not defined",
+      });
+    }
+
+    if (!segments.every(isRecordId)) {
+      throw new AirtableError({
+        message: "Record IDs can only contain letters and numbers",
       });
     }
 
