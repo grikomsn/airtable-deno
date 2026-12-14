@@ -260,6 +260,40 @@ Deno.test("base and table - return a new client", async () => {
   assertEquals(airtable.getRequestUrl(), tableUrl);
 });
 
+Deno.test("fetch - sends requests with the fetch in the options", async () => {
+  const sent: string[] = [];
+  const client = new Airtable({
+    apiKey: "keyXXXXXXXXXXXXXX",
+    baseId: "appXXXXXXXXXXXXXX",
+    tableName: "Humans",
+    fetch: (input) => {
+      sent.push(String(input));
+      return Promise.resolve(new Response("{}"));
+    },
+  });
+
+  // The global fetch must not be used.
+  const request = await captureRequest(async () => {
+    await client.select();
+    await client.table("Robots").find("recX");
+    await client.base("appY").select();
+    await fetch("https://example.com/");
+  });
+
+  assertEquals(sent, [
+    tableUrl,
+    "https://api.airtable.com/v0/appXXXXXXXXXXXXXX/Robots/recX",
+    "https://api.airtable.com/v0/appY/Humans",
+  ]);
+  assertEquals(request.url, "https://example.com/");
+});
+
+Deno.test("fetch - uses the global fetch as it is when a request is sent", async () => {
+  // A client made before the global fetch is replaced still uses the replacement.
+  const request = await captureRequest(() => airtable.select());
+  assertEquals(request.url, tableUrl);
+});
+
 Deno.test("errors - rejects with the response from Airtable", async () => {
   const error = await assertRejects(
     () =>

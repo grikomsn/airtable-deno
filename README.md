@@ -122,6 +122,22 @@ const deleteMultiple = await airtable.delete([
 ]);
 ```
 
+**Send requests with your own `fetch`**
+
+For example, to give up on a request after 10 seconds:
+
+```ts
+const airtable = new Airtable({
+  apiKey: "keyXXXXXXXXXXXXXX",
+  baseId: "appXXXXXXXXXXXXXX",
+  tableName: "Some table name",
+  fetch: (input, init) =>
+    fetch(input, { ...init, signal: AbortSignal.timeout(10_000) }),
+});
+```
+
+`base()` and `table()` keep it. Without it, the global `fetch` is used.
+
 ## Advanced examples
 
 For advanced examples, view the [`examples.ts`](./examples.ts) file.
