@@ -17,7 +17,6 @@ export class AirtableError<T extends any> extends Error {
     this.status = status;
 
     this.name = "Airtable Error";
-    this.stack = JSON.stringify(stackObject);
   }
 
   override toString(): string {
