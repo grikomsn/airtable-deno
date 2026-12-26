@@ -1,7 +1,7 @@
 import { Airtable } from "./airtable.ts";
 import { AirtableError } from "./error.ts";
 import { AirtableOptions } from "./types.ts";
-import { assertEquals, assertRejects, assertThrows } from "./deps.ts";
+import { assert, assertEquals, assertRejects, assertThrows } from "./deps.ts";
 
 const airtable = new Airtable({
   apiKey: "keyXXXXXXXXXXXXXX",
@@ -272,6 +272,20 @@ Deno.test("errors - rejects with the response from Airtable", async () => {
   );
   assertEquals(error.status, 404);
   assertEquals(error.stackObject, "NOT_FOUND");
+});
+
+Deno.test("errors - keep the stack trace of the call that failed", async () => {
+  const error = await assertRejects(
+    () =>
+      captureRequest(
+        () => airtable.find("recX"),
+        new Response("NOT_FOUND", { status: 404, statusText: "Not Found" })
+      ),
+    AirtableError
+  );
+  const stack = error.stack ?? "";
+  assertEquals(stack.split("\n")[0], "Airtable Error: 404 Not Found");
+  assert(stack.includes("airtable.ts:"), stack);
 });
 
 Deno.test("errors - throws when an option is missing", () => {
