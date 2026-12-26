@@ -23,7 +23,7 @@
 
 ## Imports
 
-- <https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.4/mod.ts>
+- <https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.2.0/mod.ts>
 
 deno.land/x no longer accepts new versions, so v1.1.3 and later are only available from GitHub.
 
@@ -48,14 +48,16 @@ deno.land/x no longer accepts new versions, so v1.1.3 and later are only availab
 **Instantiate Airtable client**
 
 ```ts
-import { Airtable } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.4/mod.ts";
+import { Airtable } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.2.0/mod.ts";
 
 const airtable = new Airtable({
-  apiKey: "keyXXXXXXXXXXXXXX",
+  apiKey: "patXXXXXXXXXXXXXX.XXXXXXXX",
   baseId: "appXXXXXXXXXXXXXX",
   tableName: "Some table name",
 });
 ```
+
+`apiKey` is a [personal access token](https://airtable.com/developers/web/guides/personal-access-tokens) (`pat…`). Airtable stopped accepting the older API keys (`key…`) in February 2024.
 
 **Select record(s)**
 
@@ -71,7 +73,7 @@ const createOne = await airtable.create({
   Age: 25,
 });
 
-import { Field } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.1.4/mod.ts";
+import { Field } from "https://raw.githubusercontent.com/grikomsn/airtable-deno/v1.2.0/mod.ts";
 
 type Fields = {
   Name: string;
@@ -128,7 +130,7 @@ For example, to give up on a request after 10 seconds:
 
 ```ts
 const airtable = new Airtable({
-  apiKey: "keyXXXXXXXXXXXXXX",
+  apiKey: "patXXXXXXXXXXXXXX.XXXXXXXX",
   baseId: "appXXXXXXXXXXXXXX",
   tableName: "Some table name",
   fetch: (input, init) =>
