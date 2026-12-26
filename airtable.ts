@@ -476,7 +476,8 @@ export class Airtable {
     headers,
     ...options
   }: AirtableRequestOptions): Promise<T> {
-    const response = await fetch(url, {
+    const send = this.#options.fetch ?? fetch;
+    const response = await send(url, {
       headers: {
         ...this.getAuthHeader(),
         ...headers,

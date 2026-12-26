@@ -8,6 +8,11 @@ export interface AirtableOptions {
   baseId?: string;
   tableName?: string;
   useEnv?: boolean;
+  /**
+   * The `fetch` to send requests with, for example to add a timeout or retries.
+   * Without it, the global `fetch` is used, as it is when each request is sent.
+   */
+  fetch?: typeof fetch;
 }
 
 export interface AirtableRequestOptions extends RequestInit {
