@@ -1,7 +1,7 @@
 import { Airtable, Field } from "./mod.ts";
 
 const airtable = new Airtable({
-  apiKey: "keyXXXXXXXXXXXXXX",
+  apiKey: "patXXXXXXXXXXXXXX.XXXXXXXX",
   baseId: "appXXXXXXXXXXXXXX",
   tableName: "Some table name",
 });

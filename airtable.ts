@@ -32,7 +32,7 @@ export class Airtable {
    * const airtable = new Airtable()
    * const airtable = new Airtable({ useEnv: true })
    * const airtable = new Airtable({
-   *   apiKey: "keyXXXXXXXXXXXXXX",
+   *   apiKey: "patXXXXXXXXXXXXXX.XXXXXXXX",
    *   baseId: "appXXXXXXXXXXXXXX",
    *   tableName: "Some table name",
    * })
@@ -62,7 +62,7 @@ export class Airtable {
    *
    * ```ts
    * airtable.configure({
-   *   apiKey: "keyXXXXXXXXXXXXXX",
+   *   apiKey: "patXXXXXXXXXXXXXX.XXXXXXXX",
    *   baseId: "appXXXXXXXXXXXXXX",
    *   tableName: "Some table name",
    * })
